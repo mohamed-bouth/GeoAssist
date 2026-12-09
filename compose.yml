@@ -12,6 +12,16 @@ services:
     volumes:
       - mongodb_data:/data/db
 
+  seeder:
+    build:
+      context: ./backend
+      dockerfile: src/seed/dockerfile
+    container_name: seeder
+    env_file:
+      - ./backend/.docker.env
+    depends_on:
+      - mongodb
+
   backend:
     build: 
       context: ./backend
