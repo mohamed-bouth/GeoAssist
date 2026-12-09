@@ -37,6 +37,13 @@ function errorHandler(error, req, res, next) {
         });
     }
 
+    if (error.status === 404) {
+        return res.status(404).json({
+            success: false,
+            message: error.message,
+        });
+    }
+
     if (error.status === 409){
         return res.status(409).json({
             success: false,
