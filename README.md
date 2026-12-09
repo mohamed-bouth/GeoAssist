@@ -1,6 +1,70 @@
 # GeoAssist
 
-This README documents the MongoDB Docker Compose onboarding discussed for GeoAssist. **The project files available when this document was written did not include a `docker-compose.yml`/`compose.yaml`, application source, or `.env.example`.** As a result, the Compose service key, named volume, published host port, Compose env-file path, and the exact application variable name consumed by the code could not be verified. Confirm those details in the actual Compose and application files before using the example commands below.
+## API endpoints
+
+All API routes use the `/api` base path.
+
+| Method | Endpoint | Authentication | Authorization | Description |
+| --- | --- | --- | --- | --- |
+| `POST` | `/api/auth/register` | Public | — | Register a new user |
+| `POST` | `/api/auth/login` | Public | — | Log in and receive authentication tokens |
+| `POST` | `/api/auth/refresh` | Bearer refresh token | — | Refresh an access token |
+| `GET` | `/api/auth/logout` | Bearer access token | — | Revoke the current session |
+| `GET` | `/api/profiles/me` | Bearer access token | — | Get the authenticated user's profile |
+| `PATCH` | `/api/profiles/update/location` | Bearer access token | Technician | Update a technician's location |
+| `GET` | `/api/secteurs` | Bearer access token | Client | List all secteurs; optionally filter with `?active=true` or `?active=false` |
+| `GET` | `/api/sites` | Bearer access token | Client or technician | List accessible sites |
+| `GET` | `/api/sites/:id` | Bearer access token | Client or technician | Get a site by ID |
+| `POST` | `/api/sites` | Bearer access token | Client | Create a site |
+| `PATCH` | `/api/sites/:id` | Bearer access token | — | Update a site |
+
+## Latest API feature: Secteur management
+
+GeoAssist now exposes a read endpoint for application sectors (`Secteurs`). Secteurs represent geographic polygons used by site management.
+
+### List secteurs
+
+```http
+GET /api/secteurs
+Authorization: Bearer <access-token>
+```
+
+This endpoint requires authentication and the `client` role. It accepts an optional `active` query parameter:
+
+```http
+GET /api/secteurs?active=true
+GET /api/secteurs?active=false
+```
+
+- No `active` parameter: returns all secteurs.
+- `active=true`: returns only active secteurs.
+- `active=false`: returns only inactive secteurs.
+
+Example success response:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "_id": "67abc123...",
+      "code": "NORTH",
+      "label": "Northern sector",
+      "active": true,
+      "area": {
+        "type": "Polygon",
+        "coordinates": [...]
+      },
+      "createdAt": "2026-12-09T16:37:14.835Z",
+      "updatedAt": "2026-12-09T16:37:14.835Z"
+    }
+  ]
+}
+```
+
+The `active` query parameter is strict: only `true` or `false` are accepted.
+
+This README documents GeoAssist setup and backend features. MongoDB Compose configuration, application environment variables, and the MongoDB URI should be checked against the deployment files before using the example commands below.
 
 ## Prerequisites
 
@@ -203,4 +267,3 @@ Before treating these instructions as exact for the repository, inspect the proj
 5. Compose and application env-file paths.
 6. Whether the backend expects `MONGO_URI` or `MONGODB_URI`.
 7. MongoDB initialization method and the admin user's authentication database.
-
