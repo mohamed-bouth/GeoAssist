@@ -13,6 +13,12 @@ const secteurSchema = new mongoose.Schema(
       required: true,
     },
 
+    active: {
+      type: Boolean,
+      required: true,
+      default: true,
+    },
+
     area: {
       type: {
         type: String,
