@@ -58,6 +58,7 @@ export async function updateSiteService(siteId, clientId, data) {
 
     if(data?.location){
         const secteur = await secteurSchema.findOne({
+            active: true,
             area: {
                 $geoIntersects: {
                     $geometry: {
