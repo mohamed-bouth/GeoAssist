@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 const userSchema = new mongoose.Schema({
     role: {
         type: String,
+        enum: ["client", "technician"],
         required: true,
         default: "client"
     },
@@ -40,13 +41,11 @@ const userSchema = new mongoose.Schema({
     location: {
         type: {
             type: String,
-            enum: ["Point"],
-            required: true
+            enum: ["Point"]
         },
 
         coordinates: {
-            type: [Number],
-            required: true
+            type: [Number]
         }
     }
 }, { timestamps: true })

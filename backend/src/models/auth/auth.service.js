@@ -48,7 +48,7 @@ export async function registerService(body) {
         expiresAt,
     })
 
-    const JwtToken = generateToken({ userId: user._id, sessionId: refreshToken._id, roleId: user.role })
+    const JwtToken = generateToken({ userId: user._id, sessionId: refreshToken._id, role: user.role })
 
     return {
         user,
@@ -117,7 +117,7 @@ export async function refreshTokenService(token) {
         throw error
     }
 
-    const newAccessToken = generateToken({ userId: tokenDecoded.userId, sessionId: tokenDecoded.sessionId, roleId: tokenDecoded.roleId })
+    const newAccessToken = generateToken({ userId: tokenDecoded.userId, sessionId: tokenDecoded.sessionId, role: tokenDecoded.role })
 
     return newAccessToken
 }
