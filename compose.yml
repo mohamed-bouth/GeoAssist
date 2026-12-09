@@ -4,10 +4,23 @@ services:
     image: mongo:7.0
     container_name: geoassist-mongodb
     restart: unless-stopped
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_ADMIN_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_ADMIN_PASSWORD}
     ports:
       - "127.0.0.1:27017:27017"
     volumes:
       - mongodb_data:/data/db
+
+  seeder:
+    build:
+      context: ./backend
+      dockerfile: src/seed/dockerfile
+    container_name: seeder
+    env_file:
+      - ./backend/.docker.env
+    depends_on:
+      - mongodb
 
   backend:
     build: 
