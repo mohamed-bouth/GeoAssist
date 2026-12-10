@@ -15,19 +15,3 @@ export async function getProfileService(userId){
 
     return user
 }
-
-export async function updateProfileLocationService (userId, data){
-
-    const { location } = data
-
-    const updatedUser = await userSchema.findByIdAndUpdate(
-        userId,
-        { location },
-        {
-            new: true,
-            runValidators: true
-        }
-    );
-
-    return updatedUser
-};

@@ -9,3 +9,7 @@ export const locationSchema = z.object({
         ])
     })
 })
+
+export const availabilitySchema = z.object({
+    availability: z.boolean()
+})
