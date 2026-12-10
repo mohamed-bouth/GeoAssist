@@ -224,6 +224,23 @@ export async function noteOnInterventionService(userId, interventionId, data){
         throw error
     }
 
+    if(intervention.status === "completed"){
+        const error = new Error("intervention is completed!")
+        error.status = 409
+        throw error
+    }
+
+    if(intervention.client.toString() === userId){
+        intervention.note.push({
+            content: data.content,
+            createdBy: userId
+        })
+
+        await intervention.save()
+
+        return
+    }
+
     if(!intervention?.technician || intervention?.technician.toString() !== userId || intervention?.status === "pending"){
         const error = new Error("you are not allowed to note on this intervention!")
         error.status = 403
@@ -235,5 +252,5 @@ export async function noteOnInterventionService(userId, interventionId, data){
         createdBy: userId
     })
 
-    intervention.save()
+    await intervention.save()
 }
