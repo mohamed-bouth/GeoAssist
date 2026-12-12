@@ -2,9 +2,12 @@ import Sidebar from "./SideBar";
 import { Outlet } from "react-router";
 import { Menu } from "lucide-react";
 import { useRef } from "react";
+import { useAuth } from "../../features/auth/context/AuthContext";
 
 export default function WorkspaceShell() {
   const mobileNav = useRef(null);
+  const { user } = useAuth();
+  const role = user?.role === "technician" ? "Technician" : "Client";
 
   return (
     <div className="min-h-svh bg-ga-workspace text-ga-ink lg:pl-[246px]">
@@ -30,6 +33,9 @@ export default function WorkspaceShell() {
         >
           <Menu size={20} aria-hidden="true" />
         </button>
+        <p className="mr-auto text-sm font-medium text-[#687e85]">
+          {role} workspace
+        </p>
       </header>
 
       <main className="mx-auto max-w-[1416px] px-4 pt-6 pb-8 sm:px-[30px] sm:pt-7">
