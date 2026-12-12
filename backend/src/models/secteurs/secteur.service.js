@@ -7,3 +7,13 @@ export async function getSecteursService(active) {
 
     return Secteur.find({ active })
 }
+
+export async function getSecteurByLocationService(location) {
+    return Secteur.findOne({
+        area: {
+            $geoIntersects: {
+                $geometry: location
+            }
+        }
+    })
+}
