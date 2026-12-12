@@ -80,11 +80,6 @@ export default function MapPicker({
     getPosition(initialLocation)
   );
 
-  // Sync when initialLocation changes
-  useEffect(() => {
-    setPosition(getPosition(initialLocation));
-  }, [initialLocation]);
-
   function handleLocationSelect(geoJSON) {
     setPosition(getPosition(geoJSON));
     onLocationChange?.(geoJSON);

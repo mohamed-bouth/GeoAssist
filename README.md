@@ -24,6 +24,7 @@ refresh endpoint uses a refresh token instead.
 | `GET` | `/api/auth/logout` | Access token | Revoke the current session |
 | `GET` | `/api/profiles/me` | Authenticated | Get the current user's profile |
 | `GET` | `/api/secteurs` | Client | List sectors |
+| `POST` | `/api/secteurs/locate` | Client | Find the sector containing a point |
 | `GET` | `/api/sites` | Client or technician | List sites |
 | `GET` | `/api/sites/:id` | Client or technician | Get a site |
 | `POST` | `/api/sites` | Client | Create a site |
@@ -43,6 +44,17 @@ refresh endpoint uses a refresh token instead.
 Send JSON request bodies with `Content-Type: application/json`.
 
 - `GET /api/secteurs` accepts `?active=true` or `?active=false` to filter by sector state.
+- `POST /api/secteurs/locate` accepts a GeoJSON point in a `location` property:
+
+  ```json
+  {
+    "location": {
+      "type": "Point",
+      "coordinates": [-2.93, 35.17]
+    }
+  }
+  ```
+
 - `POST /api/sites` requires `name`, `address`, and a GeoJSON `location`. For example:
 
   ```json
@@ -87,6 +99,12 @@ parameter accepts only `true` or `false`.
 ```http
 GET /api/secteurs?active=true
 ```
+
+### Locate a sector
+
+`POST /api/secteurs/locate` is available to authenticated clients. It returns the
+matching sector in `data`. If the point is outside every sector, it returns `404` with
+`success: false` and the message `This location is outside all sectors!`.
 
 ## Setup
 
