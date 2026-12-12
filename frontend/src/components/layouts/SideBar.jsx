@@ -3,7 +3,17 @@ import { NavLink } from "react-router";
 import { useAuth } from "../../features/auth/context/AuthContext";
 
 export default function Sidebar({ onClose }) {
-    const { logout } = useAuth()
+    const { logout, user } = useAuth()
+    const isClient = user?.role === "client"
+    const navigationItems = isClient
+        ? [
+            { name: "Overview" },
+            { name: "My sites", to: "/sites" },
+            { name: "Interventions" },
+            { name: "Statistics" },
+        ]
+        : [{ name: "My profile", to: "/profiles" }]
+
     return (
         <aside className="flex h-full min-h-[25rem] w-[246px] flex-col bg-ga-navy pb-6 text-white">
             <div className="flex items-center justify-between gap-2 px-6 pt-[26px]">
@@ -38,31 +48,41 @@ export default function Sidebar({ onClose }) {
 
             <nav aria-label="Workspace navigation" className="mt-11 px-3.5">
                 <p className="mb-3.5 px-2.5 text-[10px] leading-4 font-semibold text-[#a9c5cb] uppercase">
-                    Client workspace
+                    {isClient ? "Client workspace" : "Technician workspace"}
                 </p>
 
                 <ul className="space-y-[9px] text-[14px] leading-5">
-
-                    {[{ name: "profiles", to: "/profiles" }, { name: "Dashboard", to: "/dashboard" }].map((label) => (
-                        <li key={label.to}>
-                            <NavLink
-                                to={label.to}
-                                onClick={onClose}
-                                className={({ isActive }) =>
-                                    isActive
-                                        ? "relative flex h-11 items-center rounded-lg bg-[#163845] px-5 font-semibold text-ga-mint"
-                                        : "flex h-11 items-center px-5 text-[#ccdde0]"
-                                }
-                            >
-                                {label.name}
-                            </NavLink>
+                    {navigationItems.map((item) => (
+                        <li key={item.name}>
+                            {item.to ? (
+                                <NavLink
+                                    to={item.to}
+                                    onClick={onClose}
+                                    className={({ isActive }) =>
+                                        isActive
+                                            ? "relative flex h-11 items-center rounded-lg bg-[#163845] px-5 font-semibold text-ga-mint"
+                                            : "flex h-11 items-center px-5 text-[#ccdde0]"
+                                    }
+                                >
+                                    {item.name}
+                                </NavLink>
+                            ) : (
+                                <span
+                                    aria-disabled="true"
+                                    className="flex h-11 items-center px-5 text-[#ccdde0]"
+                                >
+                                    {item.name}
+                                </span>
+                            )}
                         </li>
                     ))}
                 </ul>
             </nav>
 
             <div className="mt-auto px-6 pt-8">
-
+                <p className="mb-5 text-xs text-[#a9c5cb]">
+                    Signed in as {user?.role ?? "user"}
+                </p>
                 <button
                     onClick={logout}
                     className="inline-flex min-h-10 items-center text-sm leading-5 font-medium underline-offset-4 hover:underline"
