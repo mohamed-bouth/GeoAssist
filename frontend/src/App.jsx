@@ -3,6 +3,7 @@ import LoginPage from "./features/auth/pages/LoginPage";
 import RegisterPage from "./features/auth/pages/RegisterPage";
 import GuestLayout from "./components/layouts/GuestLayout";
 import AuthGuard from "./components/guards/AuthGuard";
+import RoleGuard from "./components/guards/RoleGuard";
 import ClientLayout from "./components/layouts/ClientLayout";
 import TechnicianLayout from "./components/layouts/TechnicianLayout";
 import ProfilesPage from "./features/profiles/pages/ProfilePage";
@@ -13,22 +14,27 @@ function App() {
     <>
       <Routes>
 
-        <Route element={<GuestLayout/>}>
+        <Route element={<GuestLayout />}>
 
-              <Route path="/login" element={<LoginPage/>} />
-              <Route path="/register" element={<RegisterPage/>} />
-              
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+
         </Route>
-        <Route element={<AuthGuard/>}>
+        <Route element={<AuthGuard />}>
 
-          <Route element={<ClientLayout/>}>
+          <Route element={<RoleGuard allowedRoles={["client"]} />}>
+            <Route element={<ClientLayout />}>
+              <Route path="/profiles" element={<ProfilesPage />} />
+            </Route>
           </Route>
 
-          <Route element={<TechnicianLayout/>}>
-              <Route path="/profiles" element={<ProfilesPage/>}/>
+          <Route element={<RoleGuard allowedRoles={["technician"]} />}>
+            <Route element={<TechnicianLayout />}>
+              <Route path="/profiles" element={<ProfilesPage />} />
+            </Route>
           </Route>
         </Route>
-        <Route path="*" element={<NotFoundPage/>}/>
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>
   );
