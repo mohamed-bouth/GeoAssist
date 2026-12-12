@@ -24,7 +24,6 @@ function App() {
 
           <Route element={<RoleGuard allowedRoles={["client"]} />}>
             <Route element={<ClientLayout />}>
-              <Route path="/profiles" element={<ProfilesPage />} />
             </Route>
           </Route>
 

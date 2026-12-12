@@ -5,3 +5,9 @@ export async function getMyProfile() {
 
   return response.data.data;
 }
+
+export async function updateLocation(payload) {
+  const response = await api.patch("/api/technicians/me/location", payload);
+
+  return response.data.data;
+}
