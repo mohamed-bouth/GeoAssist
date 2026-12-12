@@ -8,7 +8,7 @@ export async function getInterventionService(user){
 
     let filter = {}
 
-    if(user.role = "client"){
+    if(user.role === "client"){
         filter.client = user.userId
     }else{
         filter.technician = user.userId
@@ -25,7 +25,7 @@ export async function getInterventionByIdService(user, interventionId){
         id: interventionId
     }
 
-    if(user.role = "client"){
+    if(user.role === "client"){
         filter.client = user.userId
     }else{
         filter.technician = user.userId
