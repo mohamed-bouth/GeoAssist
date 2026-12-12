@@ -1,14 +1,9 @@
 import { Plus } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router";
 import Loader from "../../../components/Loader";
 import { getMySites } from "../services/site.service";
 import MapViewer from "../../../components/MapViewer";
-
-const mapMarkers = [
-  { x: 430, y: 112 },
-  { x: 585, y: 77 },
-  { x: 638, y: 174 },
-];
 
 function SiteStatus({ status }) {
   const isActive = status === "active";
@@ -66,13 +61,13 @@ export default function SitesPage() {
           </p>
         </div>
 
-        <button
-          type="button"
+        <Link
+          to="/sites/new"
           className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#078477] px-5 text-sm font-semibold text-white transition hover:bg-[#066f64]"
         >
           <Plus size={17} />
           Add site
-        </button>
+        </Link>
       </div>
 
       <div className="overflow-hidden rounded-xl border border-ga-line bg-white">
@@ -115,12 +110,12 @@ export default function SitesPage() {
                     <SiteStatus status={site.status} />
                   </td>
                   <td className="px-4 py-4">
-                    <button
-                      type="button"
+                    <Link
+                      to={`/sites/${site._id}/edit`}
                       className="font-medium text-ga-ink hover:text-[#078477]"
                     >
                       Edit
-                    </button>
+                    </Link>
                   </td>
                 </tr>
               ))}
