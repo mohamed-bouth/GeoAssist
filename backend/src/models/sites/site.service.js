@@ -30,18 +30,16 @@ export async function getSitesService(user) {
 export async function createSiteService(clientId, data) {
 
     const secteur = await secteurSchema.findOne({
+        active: true,
         area: {
             $geoIntersects: {
-                $geometry: {
-                    type: "Point",
-                    coordinates: [data.location.coordinates[0],data.location.coordinates[1]]
-                }
+                $geometry: data.location
             }
         }
     })
 
     if(!secteur){
-        const error = new Error("Location must be on a valid Secteur")
+        const error = new Error("Location must be inside an active secteur")
         error.status = 400
         throw error
     }
