@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+@theme {
+  --color-ga-navy: #103744;
+  --color-ga-mint: #a5e8d0;
+  --color-ga-workspace: #f4f8f9;
+  --color-ga-ink: #183640;
+  --color-ga-line: #dce7e9;
+  --color-ga-soft: #eef5f5;
+}

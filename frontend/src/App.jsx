@@ -5,6 +5,8 @@ import GuestLayout from "./components/layouts/GuestLayout";
 import AuthGuard from "./components/guards/AuthGuard";
 import ClientLayout from "./components/layouts/ClientLayout";
 import TechnicianLayout from "./components/layouts/TechnicianLayout";
+import ProfilesPage from "./features/profiles/pages/ProfilePage";
+import NotFoundPage from "./features/notFound/pages/NotFoundPage";
 
 function App() {
   return (
@@ -20,13 +22,13 @@ function App() {
         <Route element={<AuthGuard/>}>
 
           <Route element={<ClientLayout/>}>
-
           </Route>
 
           <Route element={<TechnicianLayout/>}>
-              <Route path="/profiles" element={<h1>profile</h1>}/>
+              <Route path="/profiles" element={<ProfilesPage/>}/>
           </Route>
         </Route>
+        <Route path="*" element={<NotFoundPage/>}/>
       </Routes>
     </>
   );
