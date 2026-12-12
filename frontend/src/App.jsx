@@ -7,6 +7,7 @@ import RoleGuard from "./components/guards/RoleGuard";
 import ClientLayout from "./components/layouts/ClientLayout";
 import TechnicianLayout from "./components/layouts/TechnicianLayout";
 import ProfilesPage from "./features/profiles/pages/ProfilePage";
+import SitesPage from "./features/sites/pages/SitesPage";
 import NotFoundPage from "./features/notFound/pages/NotFoundPage";
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
 
           <Route element={<RoleGuard allowedRoles={["client"]} />}>
             <Route element={<ClientLayout />}>
+              <Route path="/sites" element={<SitesPage />} />
             </Route>
           </Route>
 
