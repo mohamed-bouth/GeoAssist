@@ -8,6 +8,8 @@ import ClientLayout from "./components/layouts/ClientLayout";
 import TechnicianLayout from "./components/layouts/TechnicianLayout";
 import ProfilesPage from "./features/profiles/pages/ProfilePage";
 import SitesPage from "./features/sites/pages/SitesPage";
+import CreateSitePage from "./features/sites/pages/CreateSitePage";
+import EditSitePage from "./features/sites/pages/EditSitePage";
 import NotFoundPage from "./features/notFound/pages/NotFoundPage";
 
 function App() {
@@ -26,6 +28,8 @@ function App() {
           <Route element={<RoleGuard allowedRoles={["client"]} />}>
             <Route element={<ClientLayout />}>
               <Route path="/sites" element={<SitesPage />} />
+              <Route path="/sites/new" element={<CreateSitePage />} />
+              <Route path="/sites/:id/edit" element={<EditSitePage />} />
             </Route>
           </Route>
 
