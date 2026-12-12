@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 
 .env
+
+nginx/default.conf
+.certbot.env
