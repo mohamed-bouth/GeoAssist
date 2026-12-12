@@ -43,7 +43,7 @@ export default function Sidebar({ onClose }) {
 
                 <ul className="space-y-[9px] text-[14px] leading-5">
 
-                    {[{ name: "profiles", to: "/profiles" }, { name: "Dashboard", to: "/dashboard" }].map((label) => (
+                    {[{ name: "profiles", to: "/profiles" }].map((label) => (
                         <li key={label.to}>
                             <NavLink
                                 to={label.to}
