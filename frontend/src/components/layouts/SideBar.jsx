@@ -8,10 +8,13 @@ export default function Sidebar({ onClose }) {
     const navigationItems = isClient
         ? [
             { name: "My sites", to: "/sites" },
-            { name: "My Interventions", to: "/interventions" },
-            { name: "My profile", to: "/profiles/client" },
+            { name: "My Interventions", to: "/interventions/my" },
+            { name: "My profile", to: "/profiles" },
         ]
-        : [{ name: "My profile", to: "/profiles/technician" }]
+        : [
+            { name: "My profile", to: "/profiles" },
+            { name: "My Interventions", to: "/interventions/my" },
+        ]
 
     return (
         <aside className="flex h-full min-h-[25rem] w-[246px] flex-col bg-ga-navy pb-6 text-white">

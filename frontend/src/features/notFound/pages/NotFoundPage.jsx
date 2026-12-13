@@ -72,7 +72,7 @@ export default function NotFoundPage() {
           </Link>
 
           <Link
-            to={ user.role === "client" ? "/profiles/client" : "/profiles/technician"}
+            to="/profiles"
             className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-ga-line bg-white px-6 text-sm font-semibold text-ga-navy transition hover:bg-ga-soft sm:w-auto"
           >
             <ArrowLeft size={16} />

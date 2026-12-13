@@ -26,11 +26,7 @@ export default function LoginForm() {
 
     onSuccess: (response) => {
       login(response.user, response.token);
-      if(response.user.role === "client"){
-        navigate("/profiles/client")
-      }else{
-        navigate("/profiles/technician");
-      }  
+        navigate("/profiles")
     },
 
     onError: (error) => {
