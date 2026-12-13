@@ -19,8 +19,6 @@ export async function getStatisticsService(userId) {
     role = "technician";
   }
 
-  console.log(role)
-
   const interventions = await interventionSchema.aggregate([
     {
       $match: {

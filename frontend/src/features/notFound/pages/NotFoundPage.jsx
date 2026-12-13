@@ -23,8 +23,6 @@ export default function NotFoundPage() {
     );
   }
 
-  console.log(user)
-
   return (
     <div className="flex min-h-[65vh] items-center justify-center px-4 py-12">
       <div className="w-full max-w-[620px] text-center">
