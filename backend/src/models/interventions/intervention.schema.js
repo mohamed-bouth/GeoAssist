@@ -16,6 +16,29 @@ const noteSchema = new mongoose.Schema({
     timestamps: true
 })
 
+const historySchema = new mongoose.Schema({
+    action: {
+        type: String,
+        enum: ["created","claimed","in_progress","completed"],
+        required: true
+    },
+    user: {
+        type: String,
+        enum: ["client", "technician"],
+        required: true
+    },
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
+    },
+    timestamp: {
+        type: Date,
+        default: Date.now,
+        required: true
+    }
+})
+
 const interventionSchema = new mongoose.Schema(
     {
         title: {
@@ -71,7 +94,9 @@ const interventionSchema = new mongoose.Schema(
             ref: "User",
             default: null
         },
-        note: [noteSchema]
+        note: [noteSchema],
+        history: [historySchema]
+
     },
     {
         timestamps: true
