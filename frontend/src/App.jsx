@@ -14,6 +14,7 @@ import MyInterventions from "./features/intervention/pages/MyInterventions";
 import InterventionDetailsPage from "./features/intervention/pages/InterventionDetailsPage";
 import CreateInterventionPage from "./features/intervention/pages/CreateInterventionPage";
 import NearbyInterventionsPage from "./features/intervention/pages/NearbyInterventionsPage";
+import StatisticsPage from "./features/statistics/pages/StatisticsPage";
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
           <Route element={<AuthLayout />}>
 
             <Route element={<RoleGuard allowedRoles={["client", "technician"]} />}>
+              <Route path="/statistics" element={<StatisticsPage />} />              
               <Route path="/profiles" element={<ProfilesPage />} />
               <Route path="/interventions/my" element={<MyInterventions/>}/>
               <Route path="/interventions/:id" element={<InterventionDetailsPage />} />
@@ -40,7 +42,7 @@ function App() {
               <Route path="/interventions/new" element={<CreateInterventionPage />} />
               <Route path="/sites" element={<SitesPage />} />
               <Route path="/sites/new" element={<CreateSitePage />} />
-              <Route path="/esits/:id/edit" element={<EditSitePage />} />
+              <Route path="/sites/:id/edit" element={<EditSitePage />} />
             </Route>
 
             <Route element={<RoleGuard allowedRoles={["technician"]} />}>

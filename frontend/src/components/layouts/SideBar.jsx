@@ -7,14 +7,16 @@ export default function Sidebar({ onClose }) {
     const isClient = user?.role === "client"
     const navigationItems = isClient
         ? [
+            { name: "Statistics", to: "/statistics" },
             { name: "My sites", to: "/sites" },
-            { name: "My Interventions", to: "/interventions/my" },
+            { name: "My interventions", to: "/interventions/my" },
             { name: "My profile", to: "/profiles" },
         ]
         : [
+            { name: "Statistics", to: "/statistics" },
             { name: "My profile", to: "/profiles" },
-            { name: "My Interventions", to: "/interventions/my" },
-            { name: "Nearby interventions", to: "/interventions/nearby" },
+            { name: "My interventions", to: "/interventions/my" },
+            { name: "Nearby interventions", to: "/interventions/nearby" },  
         ]
 
     return (

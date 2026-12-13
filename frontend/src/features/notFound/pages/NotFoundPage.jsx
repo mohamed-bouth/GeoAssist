@@ -63,7 +63,7 @@ export default function NotFoundPage() {
         {/* Actions */}
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
-            to="/dashboard"
+            to="/statistics"
             className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-ga-navy px-6 text-sm font-semibold text-white transition hover:bg-[#163845] sm:w-auto"
           >
             <House size={17} />
