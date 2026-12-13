@@ -52,6 +52,12 @@ export async function createInterventionService(user, data){
         throw error
     }
 
+    if(site.client.toString() !== user.userId){
+        const error = new Error("site does not belong to you!")
+        error.status = 403
+        throw error
+    }
+
     const secteur = await secteurSchema.findById(site.secteur)
 
     if(!secteur){
