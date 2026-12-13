@@ -8,4 +8,4 @@ RUN npm ci
 
 COPY . .
 
-CMD ["node", "src/seed/secteur.seed.js"]
+CMD ["node", "src/seed/seed.js"]
