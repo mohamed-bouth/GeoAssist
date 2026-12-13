@@ -6,7 +6,7 @@ import { changeInterventionStatus, claimIntervention, createIntervention, getInt
 const router = express.Router()
 
 router.get("/", authenticate, getInterventions)
-router.get("/nearby", authenticate, authorize("technician"), nearbyIntervention)
+router.post("/nearby", authenticate, authorize("technician"), nearbyIntervention)
 router.get("/:id", authenticate, getIntervention)
 
 

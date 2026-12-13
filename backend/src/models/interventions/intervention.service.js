@@ -69,6 +69,11 @@ export async function createInterventionService(user, data){
         throw error
     }
 
+    if(!secteur.active){
+        const error = new Error("Site must belong to an active secteur!")
+        error.status = 400
+        throw error
+    }
 
     if(data?.note?.content){
         data.note.createdBy = user.userId
@@ -98,8 +103,32 @@ export async function nearbyInterventionService(userId, data){
 
     const user = await userSchema.findById(userId)
 
+    if(!user){
+        const error = new Error("user not found!")
+        error.status = 404
+        throw error
+    }
+
     if(!user.availability){
-        const error = new Error("You must be availabile first!")
+        const error = new Error("You must be available first!")
+        error.status = 403
+        throw error
+    }
+
+    const coordinates = user.location?.coordinates
+    if(
+        user.location?.type !== "Point" ||
+        !Array.isArray(coordinates) ||
+        coordinates.length !== 2 ||
+        !coordinates.every(Number.isFinite) ||
+        coordinates[0] < -180 ||
+        coordinates[0] > 180 ||
+        coordinates[1] < -90 ||
+        coordinates[1] > 90
+    ){
+        const error = new Error("Please update your location first!")
+        error.status = 400
+        throw error
     }
 
     const interventions = await interventionSchema.aggregate([

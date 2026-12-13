@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../../auth/context/AuthContext";
 import { Link } from "react-router";
+import { Plus } from "lucide-react";
 import Loader from "../../../components/Loader";
 import MapViewer from "../../../components/MapViewer";
 import { getMyInterventions } from "../services/intervention.service";
@@ -56,13 +57,24 @@ export default function MyInterventions() {
 
     return (
         <div className="w-full">
-            <div className="mb-7">
-                <h1 className="text-[28px] font-bold tracking-[-.045em] sm:text-[32px]">
-                    My interventions
-                </h1>
-                <p className="mt-1.5 text-sm text-ga-muted">
-                    {description}
-                </p>
+            <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h1 className="text-[28px] font-bold tracking-[-.045em] sm:text-[32px]">
+                        My interventions
+                    </h1>
+                    <p className="mt-1.5 text-sm text-ga-muted">
+                        {description}
+                    </p>
+                </div>
+                {user?.role === "client" && (
+                    <Link
+                        to="/interventions/new"
+                        className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#078477] px-5 text-sm font-semibold text-white transition hover:bg-[#066f64]"
+                    >
+                        <Plus size={17} />
+                        Report intervention
+                    </Link>
+                )}
             </div>
 
             <div className="overflow-hidden rounded-xl border border-ga-line bg-white">
