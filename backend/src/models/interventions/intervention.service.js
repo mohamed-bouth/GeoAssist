@@ -170,6 +170,12 @@ export async function claimInterventionService(userId, interventionId){
        throw error
     }
 
+    if(!user.availability){
+        const error = new Error("You must be available first!")
+        error.status = 403
+        throw error
+    }
+
     const isHasInterventionWorkingOnIt = await interventionSchema.exists({
         technician: user._id,
         status: {
