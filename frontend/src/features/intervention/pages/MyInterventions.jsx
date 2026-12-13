@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "../../auth/context/AuthContext";
+import { Link } from "react-router";
 import Loader from "../../../components/Loader";
 import MapViewer from "../../../components/MapViewer";
 import { getMyInterventions } from "../services/intervention.service";
@@ -92,9 +93,12 @@ export default function MyInterventions() {
                                     className="border-b border-ga-line last:border-b-0"
                                 >
                                     <td className="max-w-[320px] px-4 py-4">
-                                        <p className="font-semibold text-ga-ink">
+                                        <Link
+                                            to={`/interventions/${intervention._id}`}
+                                            className="font-semibold text-ga-ink hover:text-[#078477]"
+                                        >
                                             {intervention.title}
-                                        </p>
+                                        </Link>
                                         <p className="mt-1 truncate text-xs text-ga-muted">
                                             {intervention.description}
                                         </p>

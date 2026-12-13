@@ -11,6 +11,7 @@ import CreateSitePage from "./features/sites/pages/CreateSitePage";
 import EditSitePage from "./features/sites/pages/EditSitePage";
 import NotFoundPage from "./features/notFound/pages/NotFoundPage";
 import MyInterventions from "./features/intervention/pages/MyInterventions";
+import InterventionDetailsPage from "./features/intervention/pages/InterventionDetailsPage";
 
 function App() {
   return (
@@ -29,6 +30,7 @@ function App() {
             <Route element={<RoleGuard allowedRoles={["client", "technician"]} />}>
               <Route path="/profiles" element={<ProfilesPage />} />
               <Route path="/interventions/my" element={<MyInterventions/>}/>
+              <Route path="/interventions/:id" element={<InterventionDetailsPage />} />
             </Route>
 
             <Route element={<RoleGuard allowedRoles={["client"]} />}>
