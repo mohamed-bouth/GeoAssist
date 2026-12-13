@@ -49,7 +49,12 @@ function formatDate(value) {
   return new Date(value).toLocaleDateString();
 }
 
-export default function AccountInformation({ profile }) {
+export default function AccountInformation({
+  profile,
+  onAvailabilityChange,
+  isAvailabilityPending,
+  availabilityError,
+}) {
   const coordinates = profile.location?.coordinates;
   const location =
     coordinates?.length === 2
@@ -77,7 +82,44 @@ export default function AccountInformation({ profile }) {
         </Detail>
 
         <Detail label="Availability">
-          {profile.availability ? "Available" : "Unavailable"}
+          {profile.role === "technician" ? (
+            <div>
+              <div className="flex items-center gap-3">
+                <span>{profile.availability ? "Available" : "Unavailable"}</span>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={Boolean(profile.availability)}
+                  aria-label="Technician availability"
+                  disabled={isAvailabilityPending}
+                  onClick={() =>
+                    onAvailabilityChange(!profile.availability)
+                  }
+                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition disabled:cursor-wait disabled:opacity-60 ${
+                    profile.availability ? "bg-[#168475]" : "bg-[#9aaeb3]"
+                  }`}
+                >
+                  <span
+                    className={`inline-block size-4 rounded-full bg-white transition-transform ${
+                      profile.availability ? "translate-x-6" : "translate-x-1"
+                    }`}
+                  />
+                </button>
+                {isAvailabilityPending && (
+                  <span className="text-xs text-ga-muted" role="status">
+                    Updating...
+                  </span>
+                )}
+              </div>
+              {availabilityError && (
+                <p className="mt-1 text-xs text-red-600" role="alert">
+                  {availabilityError}
+                </p>
+              )}
+            </div>
+          ) : (
+            "—"
+          )}
         </Detail>
 
         <Detail label="Location (lat, long)">

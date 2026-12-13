@@ -1,6 +1,6 @@
 import WorkspaceShell from "./WorkspaceShell";
 
-export default function TechnicianLayout() {
+export default function AuthLayout() {
   return (
     <>
       <WorkspaceShell/>

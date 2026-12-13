@@ -6,7 +6,7 @@ export default function GuestLayout() {
   const { isAuthenticated } = useAuth()
 
   if(isAuthenticated){
-    return <Navigate to="/profiles"/>
+      return <Navigate to="/profiles"/>    
   }
   return (
     <>

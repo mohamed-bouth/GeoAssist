@@ -73,11 +73,16 @@ export async function createInterventionService(user, data){
 
 
     const intervention = await interventionSchema.create({
+        ...data,
         location: site.location,
         client: user.userId,
         site: site.id,
         secteur: secteur.id,
-        ...data
+        history: [{
+            action: "created",
+            user: user.role,
+            userId: user.userId
+        }]
     })
 
     return intervention
@@ -154,9 +159,19 @@ export async function claimInterventionService(userId, interventionId){
 
         },
         {
-            technician: user._id,
-            status: "assigned"
-        }
+            $set: {
+                technician: user._id,
+                status: "assigned"
+            },
+            $push: {
+                history: {
+                    action: "claimed",
+                    user: user.role,
+                    userId: user._id
+                }
+            }
+        },
+        { new: true, runValidators: true }
     )
 
     if (!intervention) {
@@ -199,11 +214,20 @@ export async function changeInterventionStatusService(userId, interventionId){
         throw error
     }
 
+    let action
     if(intervention.status === "assigned"){
         intervention.status = "in_progress"
+        action = "in_progress"
     }else if (intervention.status === "in_progress"){
         intervention.status = "completed"
+        action = "completed"
     }
+
+    intervention.history.push({
+        action,
+        user: user.role,
+        userId: user._id
+    })
     await intervention.save()
 
     return intervention

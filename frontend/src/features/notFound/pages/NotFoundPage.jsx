@@ -7,7 +7,24 @@ import {
   House,
 } from "lucide-react";
 
+import Loader from "../../../components/Loader";
+
+import { useAuth } from "../../auth/context/AuthContext";
+
 export default function NotFoundPage() {
+
+  const { user, isLoading } = useAuth()
+
+   if (isLoading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <Loader />
+      </div>
+    );
+  }
+
+  console.log(user)
+
   return (
     <div className="flex min-h-[65vh] items-center justify-center px-4 py-12">
       <div className="w-full max-w-[620px] text-center">

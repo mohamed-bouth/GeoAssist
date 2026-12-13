@@ -26,7 +26,7 @@ export default function LoginForm() {
 
     onSuccess: (response) => {
       login(response.user, response.token);
-      navigate("/profiles");
+        navigate("/profiles")
     },
 
     onError: (error) => {

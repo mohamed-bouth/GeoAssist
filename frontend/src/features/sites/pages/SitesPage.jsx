@@ -123,9 +123,12 @@ export default function SitesPage() {
           </table>
         </div>
       </div>
-      <div className="mt-8">
+      <section className="mt-8" aria-label="Intervention locations">
+        <h2 className="mb-3 text-base font-semibold text-ga-ink">
+            Sites locations
+        </h2>
         <MapViewer locations={sites.map(site => site.location)}/>
-      </div>
+      </section>
     </div>
   );
 }

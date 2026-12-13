@@ -1,18 +1,23 @@
 
-import { ChevronRight, RefreshCw, UserRound } from "lucide-react";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { RefreshCw, UserRound } from "lucide-react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import PersonalInformation from "../components/PersonalInformation";
 import AccountInformation from "../components/AccountInformation";
 import Loader from "../../../components/Loader";
-import { getMyProfile, updateLocation } from "../services/profile.service";
+import {
+    getMyProfile,
+    updateAvailability,
+    updateLocation,
+} from "../services/profile.service";
 import MapPicker from "../../../components/MapPicker";
 import { useState } from "react";
+import { useAuth } from "../../auth/context/AuthContext";
 
 export default function ProfilePage() {
+    const { user } = useAuth()
     const [location, setLocation] = useState(null)
-    const [successMessage, setSuccessMessage] = useState("");
-    const [errorMessage, setErrorMessage] = useState("");
+    const queryClient = useQueryClient();
 
     const {
         data: profile,
@@ -27,19 +32,21 @@ export default function ProfilePage() {
 
     const locationMutation = useMutation({
         mutationFn: updateLocation,
-
-        onSuccess: () => {
-            setSuccessMessage("Location updated successfully!");
-            setErrorMessage("");
-        },
-
-        onError: (error) => {
-            setErrorMessage(
-                error.response?.data?.message ?? "Failed to update location."
-            );
-            setSuccessMessage("");
-        },
     })
+
+    const availabilityMutation = useMutation({
+        mutationFn: updateAvailability,
+        onSuccess: (updatedProfile) => {
+            queryClient.setQueryData(["profile", "me"], (currentProfile) =>
+                currentProfile
+                    ? {
+                        ...currentProfile,
+                        availability: updatedProfile.availability,
+                    }
+                    : currentProfile
+            );
+        },
+    });
 
     async function handleLocationService() {
         if (!location) {
@@ -86,11 +93,6 @@ export default function ProfilePage() {
     return (
         <div className="w-full">
             <div className="mb-5">
-                <p className="mb-2 flex items-center gap-1.5 text-xs font-medium text-ga-muted">
-                    Account
-                    <ChevronRight size={13} />
-                    <span className="text-ga-ink">Profile</span>
-                </p>
 
                 <h1 className="text-[28px] font-bold tracking-[-.045em] sm:text-[32px]">
                     My Profile
@@ -137,9 +139,19 @@ export default function ProfilePage() {
                 <div className="grid items-start gap-4 md:grid-cols-[1.2fr_1fr] lg:grid-cols-1 min-[1160px]:grid-cols-[1.2fr_1fr]">
                     <PersonalInformation profile={profile} />
 
-                    <AccountInformation profile={profile} />
+                    <AccountInformation
+                        profile={profile}
+                        isAvailabilityPending={availabilityMutation.isPending}
+                        availabilityError={
+                            availabilityMutation.error?.response?.data?.message ??
+                            availabilityMutation.error?.message
+                        }
+                        onAvailabilityChange={(availability) =>
+                            availabilityMutation.mutate({ availability })
+                        }
+                    />
 
-                    <div className="w-full space-y-3">
+                    {user.role === "technician" && <div className="w-full space-y-3">
                         <MapPicker
                             initialLocation={profile.location}
                             onLocationChange={handleLocationChange}
@@ -172,7 +184,7 @@ export default function ProfilePage() {
                                 </button>
                             </div>
                         </div>
-                    </div>
+                    </div>}
 
                 </div>
             </div>
