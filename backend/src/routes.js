@@ -5,6 +5,7 @@ import technicianRoutes from "./models/technicians/technician.routes.js"
 import secteurRoutes from "./models/secteurs/secteur.routes.js"
 import siteRoutes from "./models/sites/site.routes.js"
 import interventionRoutes from "./models/interventions/intervention.routes.js"
+import statisticRoutes from "./models/statistics/statistic.routes.js"
 
 const router = express.Router()
 
@@ -14,5 +15,6 @@ router.use("/technicians", technicianRoutes)
 router.use("/secteurs", secteurRoutes)
 router.use("/sites", siteRoutes)
 router.use("/interventions", interventionRoutes)
+router.use("/statistics", statisticRoutes)
 
 export default router
