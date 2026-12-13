@@ -1,7 +1,5 @@
 import fs from "node:fs";
 import secteurSchema from "../models/secteurs/secteur.schema.js";
-import mongoose from "mongoose";
-import env from "../config/env.js"
 
 function readJsonFile(relativePathFile){
 
@@ -21,31 +19,18 @@ const secteurs = data.features.map((feature) => {
     }
 })
 
-async function seedSecteurs(){
-    try {
+export async function seedSecteurs(){
+    const existingSecteurs = await secteurSchema.find()
 
-        console.log("seeding...")
-        await mongoose.connect(env.mongoUri)
-
-        const secteur = await secteurSchema.find()
-
-        if(secteur.length > 0){
-            console.log("secteur already seed!")
-            return 
-        }
-
-        await secteurSchema.insertMany(secteurs)
-        console.log("seeding Completed!")
-    }catch (error){
-
-        console.error("seeding faild!")
-        console.error(error)
-    }finally{
-
-        await mongoose.disconnect()
+    if(existingSecteurs.length > 0){
+        console.log("Sectors already seeded!")
+        return existingSecteurs
     }
+
+    const seededSecteurs = await secteurSchema.insertMany(secteurs)
+    console.log("Sectors seeded successfully!")
+    return seededSecteurs
 }
-seedSecteurs()
 
 
 

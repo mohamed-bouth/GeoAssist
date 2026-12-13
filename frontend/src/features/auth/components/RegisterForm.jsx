@@ -27,7 +27,7 @@ export default function RegisterForm() {
       mutationFn: registerService,
 
       onSuccess: (response) => {
-        login(response.data.user, response.data.token)
+        login(response.user, response.token)
 
         navigate("/profiles")
       },
