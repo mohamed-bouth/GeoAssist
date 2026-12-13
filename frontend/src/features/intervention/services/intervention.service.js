@@ -6,6 +6,12 @@ export async function getMyInterventions() {
   return response.data.data;
 }
 
+export async function createIntervention(payload) {
+  const response = await api.post("/api/interventions", payload);
+
+  return response.data.data;
+}
+
 export async function getInterventionDetails(interventionId) {
   const response = await api.get(`/api/interventions/${interventionId}`);
   const intervention = response.data.data;

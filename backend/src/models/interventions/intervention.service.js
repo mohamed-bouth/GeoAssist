@@ -69,6 +69,11 @@ export async function createInterventionService(user, data){
         throw error
     }
 
+    if(!secteur.active){
+        const error = new Error("Site must belong to an active secteur!")
+        error.status = 400
+        throw error
+    }
 
     if(data?.note?.content){
         data.note.createdBy = user.userId

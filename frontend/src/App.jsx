@@ -12,6 +12,7 @@ import EditSitePage from "./features/sites/pages/EditSitePage";
 import NotFoundPage from "./features/notFound/pages/NotFoundPage";
 import MyInterventions from "./features/intervention/pages/MyInterventions";
 import InterventionDetailsPage from "./features/intervention/pages/InterventionDetailsPage";
+import CreateInterventionPage from "./features/intervention/pages/CreateInterventionPage";
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
 
             <Route element={<RoleGuard allowedRoles={["client"]} />}>
 
+              <Route path="/interventions/new" element={<CreateInterventionPage />} />
               <Route path="/sites" element={<SitesPage />} />
               <Route path="/sites/new" element={<CreateSitePage />} />
               <Route path="/esits/:id/edit" element={<EditSitePage />} />
