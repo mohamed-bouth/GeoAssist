@@ -13,6 +13,7 @@ import NotFoundPage from "./features/notFound/pages/NotFoundPage";
 import MyInterventions from "./features/intervention/pages/MyInterventions";
 import InterventionDetailsPage from "./features/intervention/pages/InterventionDetailsPage";
 import CreateInterventionPage from "./features/intervention/pages/CreateInterventionPage";
+import NearbyInterventionsPage from "./features/intervention/pages/NearbyInterventionsPage";
 
 function App() {
   return (
@@ -43,6 +44,7 @@ function App() {
             </Route>
 
             <Route element={<RoleGuard allowedRoles={["technician"]} />}>
+              <Route path="/interventions/nearby" element={<NearbyInterventionsPage />} />
             </Route>
           </Route>
         </Route>
