@@ -11,3 +11,12 @@ export async function updateLocation(payload) {
 
   return response.data.data;
 }
+
+export async function updateAvailability(payload) {
+  const response = await api.patch(
+    "/api/technicians/me/availability",
+    payload
+  );
+
+  return response.data.data;
+}
