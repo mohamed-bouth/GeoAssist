@@ -24,7 +24,7 @@ const updateInterventionSchema = z.object(interventionFields)
     .refine((data) => Object.keys(data).length > 0, "At least one site field is required")
 
 const radiusSchema = z.object({
-    radius: z.number().min(1).max(1000)
+    radius: z.coerce.number().min(1).max(1000)
 })
 
 export { updateInterventionSchema, createInterventionSchema, radiusSchema, noteSchema }

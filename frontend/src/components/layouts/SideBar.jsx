@@ -14,6 +14,7 @@ export default function Sidebar({ onClose }) {
         : [
             { name: "My profile", to: "/profiles" },
             { name: "My Interventions", to: "/interventions/my" },
+            { name: "Nearby interventions", to: "/interventions/nearby" },
         ]
 
     return (

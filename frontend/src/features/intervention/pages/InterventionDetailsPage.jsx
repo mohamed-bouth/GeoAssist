@@ -11,6 +11,7 @@ import { useAuth } from "../../auth/context/AuthContext";
 import {
   addInterventionNote,
   getInterventionDetails,
+  updateInterventionStatus,
 } from "../services/intervention.service";
 
 const cardClass =
@@ -100,6 +101,16 @@ export default function InterventionDetailsPage() {
     },
   });
 
+  const statusMutation = useMutation({
+    mutationFn: () => updateInterventionStatus(id),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["intervention", id] }),
+        queryClient.invalidateQueries({ queryKey: ["interventions", "my"] }),
+      ]);
+    },
+  });
+
   function handleSubmit(event) {
     event.preventDefault();
 
@@ -149,6 +160,10 @@ export default function InterventionDetailsPage() {
       : "—");
   const notes = intervention.note ?? [];
   const history = intervention.history ?? [];
+  const statusActionLabel = {
+    assigned: "Start intervention",
+    in_progress: "Mark as completed",
+  }[intervention.status];
 
   return (
     <div className="w-full">
@@ -178,6 +193,26 @@ export default function InterventionDetailsPage() {
           <div className="mt-3">
             <StatusBadge status={intervention.status} />
           </div>
+          {user?.role === "technician" && statusActionLabel && (
+            <div className="mt-4">
+              <button
+                type="button"
+                onClick={() => statusMutation.mutate()}
+                disabled={statusMutation.isPending}
+                className="inline-flex h-10 items-center justify-center rounded-lg bg-[#078477] px-4 text-sm font-semibold text-white transition hover:bg-[#066f64] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {statusMutation.isPending
+                  ? "Updating..."
+                  : statusActionLabel}
+              </button>
+              {statusMutation.isError && (
+                <p className="mt-2 text-sm text-red-600" role="alert">
+                  {statusMutation.error.response?.data?.message ??
+                    statusMutation.error.message}
+                </p>
+              )}
+            </div>
+          )}
 
           <dl className="mt-5 space-y-3 text-sm">
             <div>
@@ -244,42 +279,48 @@ export default function InterventionDetailsPage() {
             </ul>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-5">
-            <label
-              htmlFor="intervention-note"
-              className="mb-2 block text-xs font-semibold text-ga-ink"
-            >
-              Add note
-            </label>
-            <textarea
-              id="intervention-note"
-              value={content}
-              onChange={(event) => setContent(event.target.value)}
-              maxLength={1000}
-              rows={3}
-              required
-              placeholder="Write an observation (1–1000 characters)"
-              className="w-full resize-y rounded-lg border border-ga-line bg-[#fcfdfd] px-3 py-2.5 text-sm text-ga-ink outline-none placeholder:text-[#7b9096] focus:border-[#0b8273] focus:ring-3 focus:ring-[#087c6e]/15"
-            />
-            {addNoteMutation.isError && (
-              <p className="mt-2 text-sm text-red-600" role="alert">
-                {addNoteMutation.error.response?.data?.message ??
-                  addNoteMutation.error.message}
-              </p>
-            )}
-            {addNoteMutation.isSuccess && (
-              <p className="mt-2 text-sm text-[#168475]" role="status">
-                Note added.
-              </p>
-            )}
-            <button
-              type="submit"
-              disabled={!content.trim() || addNoteMutation.isPending}
-              className="mt-3 inline-flex h-10 min-w-[132px] items-center justify-center rounded-lg bg-[#078477] px-4 text-sm font-semibold text-white transition hover:bg-[#066f64] disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {addNoteMutation.isPending ? "Adding..." : "Add note"}
-            </button>
-          </form>
+          {intervention.status === "completed" ? (
+            <p className="mt-5 text-sm text-ga-muted">
+              This intervention is completed, so no more notes can be added.
+            </p>
+          ) : (
+            <form onSubmit={handleSubmit} className="mt-5">
+              <label
+                htmlFor="intervention-note"
+                className="mb-2 block text-xs font-semibold text-ga-ink"
+              >
+                Add note
+              </label>
+              <textarea
+                id="intervention-note"
+                value={content}
+                onChange={(event) => setContent(event.target.value)}
+                maxLength={1000}
+                rows={3}
+                required
+                placeholder="Write an observation (1–1000 characters)"
+                className="w-full resize-y rounded-lg border border-ga-line bg-[#fcfdfd] px-3 py-2.5 text-sm text-ga-ink outline-none placeholder:text-[#7b9096] focus:border-[#0b8273] focus:ring-3 focus:ring-[#087c6e]/15"
+              />
+              {addNoteMutation.isError && (
+                <p className="mt-2 text-sm text-red-600" role="alert">
+                  {addNoteMutation.error.response?.data?.message ??
+                    addNoteMutation.error.message}
+                </p>
+              )}
+              {addNoteMutation.isSuccess && (
+                <p className="mt-2 text-sm text-[#168475]" role="status">
+                  Note added.
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={!content.trim() || addNoteMutation.isPending}
+                className="mt-3 inline-flex h-10 min-w-[132px] items-center justify-center rounded-lg bg-[#078477] px-4 text-sm font-semibold text-white transition hover:bg-[#066f64] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {addNoteMutation.isPending ? "Adding..." : "Add note"}
+              </button>
+            </form>
+          )}
         </section>
 
         <section className={cardClass} aria-labelledby="history-title">

@@ -54,13 +54,15 @@ export async function createIntervention(req, res, next){
 export async function nearbyIntervention(req, res, next){
     try{
 
-        const validRaduis = radiusSchema.safeParse(req.body)
+        const validRadius = radiusSchema.safeParse({
+            radius: req.query.radius ?? req.body?.radius
+        })
 
-        if(!validRaduis.success){
-            throw validRaduis.error
+        if(!validRadius.success){
+            throw validRadius.error
         }
 
-        const interventions = await nearbyInterventionService(req.user.userId, validRaduis.data)
+        const interventions = await nearbyInterventionService(req.user.userId, validRadius.data)
 
         res.status(200).json({
             success: true,
