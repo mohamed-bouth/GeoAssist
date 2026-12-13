@@ -8,8 +8,10 @@ import Loader from "../../../components/Loader";
 import { getMyProfile, updateLocation } from "../services/profile.service";
 import MapPicker from "../../../components/MapPicker";
 import { useState } from "react";
+import { useAuth } from "../../auth/context/AuthContext";
 
 export default function ProfilePage() {
+    const { user } = useAuth()
     const [location, setLocation] = useState(null)
     const [successMessage, setSuccessMessage] = useState("");
     const [errorMessage, setErrorMessage] = useState("");
@@ -139,7 +141,7 @@ export default function ProfilePage() {
 
                     <AccountInformation profile={profile} />
 
-                    <div className="w-full space-y-3">
+                    {user.role === "technician" && <div className="w-full space-y-3">
                         <MapPicker
                             initialLocation={profile.location}
                             onLocationChange={handleLocationChange}
@@ -172,7 +174,7 @@ export default function ProfilePage() {
                                 </button>
                             </div>
                         </div>
-                    </div>
+                    </div>}
 
                 </div>
             </div>

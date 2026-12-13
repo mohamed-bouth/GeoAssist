@@ -3,10 +3,15 @@ import { useAuth } from "../../features/auth/context/AuthContext";
 
 export default function GuestLayout() {
 
-  const { isAuthenticated } = useAuth()
+  const { isAuthenticated, user } = useAuth()
 
   if(isAuthenticated){
-    return <Navigate to="/profiles"/>
+    if(user.role === "client"){
+      return <Navigate to="/profiles/client"/>
+    }else{
+      return <Navigate to="/profiles/technician"/>
+    }
+    
   }
   return (
     <>

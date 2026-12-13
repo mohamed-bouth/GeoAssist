@@ -7,15 +7,13 @@ export default function AuthGuard() {
 
   if (isLoading) {
     return (
-        <div className="flex min-h-screen items-center justify-center">
-            <Loader />
-        </div>
-      );
+      <div className="flex min-h-screen items-center justify-center">
+        <Loader />
+      </div>
+    );
   }
 
   if (!isAuthenticated) {
-    console.log("isAuthenticated", isAuthenticated);
-    console.log("redirect");
     return <Navigate to="/login" />;
   }
 

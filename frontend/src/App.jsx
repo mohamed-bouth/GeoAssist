@@ -27,6 +27,7 @@ function App() {
 
           <Route element={<RoleGuard allowedRoles={["client"]} />}>
             <Route element={<ClientLayout />}>
+              <Route path="/profiles/client" element={<ProfilesPage />} />
               <Route path="/sites" element={<SitesPage />} />
               <Route path="/sites/new" element={<CreateSitePage />} />
               <Route path="/sites/:id/edit" element={<EditSitePage />} />
@@ -35,7 +36,7 @@ function App() {
 
           <Route element={<RoleGuard allowedRoles={["technician"]} />}>
             <Route element={<TechnicianLayout />}>
-              <Route path="/profiles" element={<ProfilesPage />} />
+              <Route path="/profiles/technician" element={<ProfilesPage />} />
             </Route>
           </Route>
         </Route>
