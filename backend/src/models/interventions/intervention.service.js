@@ -31,7 +31,10 @@ export async function getInterventionByIdService(user, interventionId){
         filter.technician = user.userId
     }
 
-    const intervention = await interventionSchema.findOne(filter)
+    const intervention = await interventionSchema
+        .findOne(filter)
+        .populate("site", "name address")
+        .populate("secteur", "label code")
 
     if(!intervention){
         const error = new Error("Intervention not found!")
