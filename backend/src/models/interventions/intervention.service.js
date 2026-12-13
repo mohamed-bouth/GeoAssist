@@ -22,7 +22,7 @@ export async function getInterventionService(user){
 export async function getInterventionByIdService(user, interventionId){
 
     let filter = {
-        id: interventionId
+        _id: interventionId
     }
 
     if(user.role === "client"){
@@ -49,6 +49,12 @@ export async function createInterventionService(user, data){
     if(!site){
         const error = new Error("site not found!")
         error.status = 404
+        throw error
+    }
+
+    if(site.client.toString() !== user.userId){
+        const error = new Error("site does not belong to you!")
+        error.status = 403
         throw error
     }
 
@@ -195,13 +201,10 @@ export async function changeInterventionStatusService(userId, interventionId){
 
     if(intervention.status === "assigned"){
         intervention.status = "in_progress"
-        await intervention.save()
-    }
-
-    if(intervention.status === "in_progress"){
+    }else if (intervention.status === "in_progress"){
         intervention.status = "completed"
-        await intervention.save()
     }
+    await intervention.save()
 
     return intervention
 }
