@@ -2,8 +2,6 @@ import userSchema from "../users/user.schema.js";
 
 export async function getProfileService(userId){
 
-    console.log(userId)
-
     const user = await userSchema.findById(userId)
 
     if(!user){
