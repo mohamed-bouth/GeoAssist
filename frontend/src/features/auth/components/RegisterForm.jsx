@@ -29,7 +29,7 @@ export default function RegisterForm() {
       onSuccess: (response) => {
         login(response.data.user, response.data.token)
 
-        navigate("/profiles")
+        navigate("/profiles/client")
       },
 
       onError: (error) => {
