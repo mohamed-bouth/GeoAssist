@@ -69,7 +69,7 @@ function MapBoundsUpdater({ positions }) {
     return null;
 }
 
-export default function MapViewer({ locations }) {
+export default function MapViewer({ locations, heightClass = "h-[400px]" }) {
     const positions = useMemo(() => {
         const locationList = Array.isArray(locations)
             ? locations
@@ -88,7 +88,7 @@ export default function MapViewer({ locations }) {
                 center={[34, -4]}
                 zoom={6}
                 scrollWheelZoom={true}
-                className="h-[400px] w-full"
+                className={`${heightClass} w-full`}
             >
                 <TileLayer
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
