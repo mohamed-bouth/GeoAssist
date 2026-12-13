@@ -18,18 +18,21 @@ and can find nearby work. The app is a React SPA backed by an Express API and Mo
 
 ## Current features
 
-- Email/password registration and login, JWT-protected routes, and role-based client
-  and technician areas.
+- Email/password registration and login, JWT-protected routes, refresh-token support,
+  and role-based client and technician areas.
 - Client site list, create, and edit pages. Site locations are selected with Leaflet;
   the selected point is checked against sector polygons before creation.
-- Technician profile page with profile details and a map-based location picker.
-- Express/Mongoose endpoints for sectors, sites, technicians, and interventions.
+- Client intervention reporting, intervention details and notes, plus a map of the
+  user's intervention locations.
+- Technician profile details, location and availability controls, nearby intervention
+  search, intervention claiming, status updates, and intervention notes.
+- Shared statistics page for clients and technicians. The endpoint filters the result
+  by the authenticated user's role and returns total interventions, locations,
+  and counts grouped by status.
+- Express/Mongoose endpoints for sectors, sites, technicians, interventions, profiles,
+  and statistics.
 - Docker Compose configuration for MongoDB, the API, frontend/Nginx, a sector seeder,
   and Certbot.
-
-The client navigation also shows Overview, Interventions, and Statistics entries, but
-those workflows do not yet have frontend pages. The intervention API and automated
-tests are also incomplete; the backend `npm test` command is currently a placeholder.
 
 ## Project structure
 
@@ -43,7 +46,7 @@ backend/
 frontend/
   src/
     components/   Shared layout, guards, maps, and UI
-    features/     Auth, profiles, and sites pages/services
+    features/     Auth, intervention, profile, site, and statistics pages/services
     services/     Shared Axios client
   nginx/          Nginx configs for production and development examples
 docs/              UML class and use-case diagrams
@@ -64,7 +67,12 @@ Current routes:
 | `/sites` | Client | List owned sites and show their map |
 | `/sites/new` | Client | Create a site and validate its point against a sector |
 | `/sites/:id/edit` | Client | Edit a site |
-| `/profiles` | Technician | View profile and select a location |
+| `/interventions/my` | Client or technician | List the user's interventions |
+| `/interventions/new` | Client | Report a new intervention |
+| `/interventions/nearby` | Technician | Find and claim nearby pending interventions |
+| `/interventions/:id` | Client or technician | View intervention details, notes, and status actions |
+| `/statistics` | Client or technician | View role-specific intervention totals, status counts, and map locations |
+| `/profiles` | Client or technician | View profile details and manage technician location/availability |
 
 `AuthProvider` restores the user and access token from `sessionStorage`. `AuthGuard`
 requires a session, and `RoleGuard` checks the stored user's role. The shared Axios
@@ -119,9 +127,10 @@ Mongoose; request validation uses Zod.
 | `PATCH` | `/api/sites/:id` | Authenticated | Update a site |
 | `PATCH` | `/api/technicians/me/location` | Technician | Set technician location |
 | `PATCH` | `/api/technicians/me/availability` | Technician | Set availability |
-| `GET` | `/api/interventions` | Authenticated | List interventions |
-| `GET` | `/api/interventions/nearby` | Technician | Search nearby pending interventions |
+| `GET` | `/api/interventions` | Authenticated | List interventions; clients receive their reports and technicians receive assigned work |
+| `POST` | `/api/interventions/nearby` | Technician | Search nearby pending interventions; accepts `radius` in kilometers |
 | `GET` | `/api/interventions/:id` | Authenticated | Get intervention details |
+| `GET` | `/api/statistics` | Authenticated | Get role-specific totals, locations, and status counts |
 | `POST` | `/api/interventions` | Client | Create an intervention |
 | `POST` | `/api/interventions/:id/notes` | Authenticated | Add an intervention note |
 | `PATCH` | `/api/interventions/:id/claim` | Technician | Claim an intervention |
@@ -154,6 +163,42 @@ the sector and client from the point and authenticated session:
   }
 }
 ```
+
+## Intervention and statistics data
+
+Interventions have the status values `pending`, `assigned`, `in_progress`, and
+`completed`. Their history records lifecycle actions such as `created`, `claimed`,
+`in_progress`, and `completed`, together with the acting user and timestamp.
+
+The statistics endpoint returns a `data` array containing one result object:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "total": [{ "count": 3 }],
+      "locations": [
+        {
+          "_id": "...",
+          "location": {
+            "type": "Point",
+            "coordinates": [-2.9508828, 35.1758861]
+          }
+        }
+      ],
+      "byStatus": [
+        { "total": 2, "status": "completed" },
+        { "total": 1, "status": "pending" }
+      ]
+    }
+  ]
+}
+```
+
+For clients, statistics are scoped to interventions reported by the authenticated
+client. For technicians, they are scoped to interventions assigned to the authenticated
+technician. Both roles use the same response structure and Leaflet map view.
 
 See the route, controller, service, and validation modules under `backend/src/models`
 for the current request behavior.
@@ -308,5 +353,6 @@ the polygon containing a submitted point.
   through the frontend Nginx service.
 - Set a unique, long `JWT_SECRET`. Do not reuse example values in a deployment.
 - Back up MongoDB data before removing volumes or changing database configuration.
-- The frontend lint and backend test commands should be run before releases; automated
-  backend tests and several client/technician workflows remain to be implemented.
+- The frontend lint command should be run before releases. The backend `npm test`
+  command remains a placeholder until an automated test suite is added. Statistics and
+  nearby-intervention behavior should be covered by integration tests before release.
